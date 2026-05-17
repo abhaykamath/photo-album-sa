@@ -2,42 +2,51 @@
 
 import { useActionState } from 'react'
 import { loginAction } from '../actions'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { TriangleAlertIcon } from 'lucide-react'
 
 export default function LoginPage() {
   const [state, formAction, pending] = useActionState(loginAction, { error: null })
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
-        <div className="mb-6 text-center">
-          <span className="text-3xl">🔐</span>
-          <h1 className="mt-2 text-xl font-semibold text-gray-800">S&amp;A Admin</h1>
-          <p className="text-sm text-gray-400 mt-1">Photo management panel</p>
-        </div>
+    <div className="min-h-screen bg-muted/40 flex items-center justify-center px-4">
+      <Card className="w-full max-w-sm">
+        <CardHeader className="text-center">
+          <span className="text-3xl mb-1">🔐</span>
+          <CardTitle>S&amp;A Admin</CardTitle>
+          <CardDescription>Photo management panel</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form action={formAction} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter password…"
+                required
+                autoFocus
+              />
+            </div>
 
-        <form action={formAction} className="space-y-4">
-          <input
-            name="password"
-            type="password"
-            placeholder="Password"
-            required
-            autoFocus
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
+            {state?.error && (
+              <Alert variant="destructive">
+                <TriangleAlertIcon />
+                <AlertDescription>{state.error}</AlertDescription>
+              </Alert>
+            )}
 
-          {state?.error && (
-            <p className="text-sm text-red-500 bg-red-50 rounded-lg px-3 py-2">{state.error}</p>
-          )}
-
-          <button
-            type="submit"
-            disabled={pending}
-            className="w-full py-2.5 rounded-lg bg-gray-900 text-white font-medium hover:bg-gray-700 disabled:opacity-50 transition-colors"
-          >
-            {pending ? 'Checking…' : 'Enter'}
-          </button>
-        </form>
-      </div>
+            <Button type="submit" disabled={pending} className="w-full">
+              {pending ? 'Checking…' : 'Enter'}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   )
 }

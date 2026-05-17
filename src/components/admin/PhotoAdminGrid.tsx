@@ -4,6 +4,14 @@ import { useState } from 'react'
 import { Photo, MONTH_NAMES } from '@/lib/types'
 import PhotoAdminCard from './PhotoAdminCard'
 import UploadModal from './UploadModal'
+import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 interface Props {
   photos: Photo[]
@@ -22,8 +30,8 @@ export default function PhotoAdminGrid({ photos }: Props) {
     return true
   })
 
-  function handleYearChange(y: number | null) {
-    setSelectedYear(y)
+  function handleYearChange(value: string | null) {
+    setSelectedYear(value ? Number(value) : null)
     setSelectedMonth(null)
   }
 
@@ -31,51 +39,54 @@ export default function PhotoAdminGrid({ photos }: Props) {
     <>
       {/* Filter bar */}
       <div className="flex flex-wrap items-center gap-3 mb-6">
-        <select
-          value={selectedYear ?? ''}
-          onChange={(e) => handleYearChange(e.target.value ? Number(e.target.value) : null)}
-          className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="">All years</option>
-          {years.map((y) => (
-            <option key={y} value={y}>{y}</option>
-          ))}
-        </select>
+        <Select value={selectedYear ? String(selectedYear) : ''} onValueChange={handleYearChange}>
+          <SelectTrigger className="w-36">
+            <SelectValue placeholder="All years" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="">All years</SelectItem>
+            {years.map((y) => (
+              <SelectItem key={y} value={String(y)}>{y}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-        <select
-          value={selectedMonth ?? ''}
-          onChange={(e) => setSelectedMonth(e.target.value ? Number(e.target.value) : null)}
-          className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        <Select
+          value={selectedMonth ? String(selectedMonth) : ''}
+          onValueChange={(val) => setSelectedMonth(val ? Number(val) : null)}
         >
-          <option value="">All months</option>
-          {MONTH_NAMES.map((name, i) => (
-            <option key={i + 1} value={i + 1}>{name}</option>
-          ))}
-        </select>
+          <SelectTrigger className="w-36">
+            <SelectValue placeholder="All months" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="">All months</SelectItem>
+            {MONTH_NAMES.map((name, i) => (
+              <SelectItem key={i + 1} value={String(i + 1)}>{name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         {(selectedYear !== null || selectedMonth !== null) && (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => { setSelectedYear(null); setSelectedMonth(null) }}
-            className="text-sm text-gray-400 hover:text-gray-600"
           >
             Clear filters
-          </button>
+          </Button>
         )}
 
-        <span className="text-sm text-gray-400 ml-auto">
+        <span className="text-sm text-muted-foreground ml-auto">
           {filtered.length} photo{filtered.length !== 1 ? 's' : ''}
         </span>
 
-        <button
-          onClick={() => setUploadOpen(true)}
-          className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
-        >
+        <Button onClick={() => setUploadOpen(true)}>
           + Upload photo
-        </button>
+        </Button>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-300">
+        <div className="text-center py-20 text-muted-foreground">
           <span className="text-4xl">📭</span>
           <p className="mt-3 text-sm">No photos match the selected filters.</p>
         </div>

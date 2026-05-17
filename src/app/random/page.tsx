@@ -78,10 +78,10 @@ export default function RandomPage() {
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, scale: 0.8 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              className="mt-14 inline-block"
+              className="mt-14 max-w-[360px] mx-auto"
             >
               {/* polaroid */}
-              <div className="bg-white p-4 pb-14 shadow-2xl mx-auto" style={{ maxWidth: 360, position: 'relative' }}>
+              <div className="bg-white p-4 pb-14 shadow-2xl" style={{ position: 'relative' }}>
                 <div className="tape" />
 
                 <div className="relative overflow-hidden bg-gray-100" style={{ paddingBottom: '75%' }}>
